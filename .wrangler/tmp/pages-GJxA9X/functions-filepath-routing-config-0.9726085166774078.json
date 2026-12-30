@@ -1,0 +1,125 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/analyze-job",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/analyze-job.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/auth",
+      "mountPath": "/api",
+      "method": "DELETE",
+      "module": [
+        "api/auth.js:onRequestDelete"
+      ]
+    },
+    {
+      "routePath": "/api/auth",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/auth.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/auth",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/auth.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/job-images",
+      "mountPath": "/api",
+      "method": "DELETE",
+      "module": [
+        "api/job-images.js:onRequestDelete"
+      ]
+    },
+    {
+      "routePath": "/api/job-images",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/job-images.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/job-images",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/job-images.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/jobs",
+      "mountPath": "/api",
+      "method": "DELETE",
+      "module": [
+        "api/jobs.js:onRequestDelete"
+      ]
+    },
+    {
+      "routePath": "/api/jobs",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/jobs.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/jobs",
+      "mountPath": "/api",
+      "method": "PATCH",
+      "module": [
+        "api/jobs.js:onRequestPatch"
+      ]
+    },
+    {
+      "routePath": "/api/jobs",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/jobs.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/register",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/register.js:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/team",
+      "mountPath": "/api",
+      "method": "DELETE",
+      "module": [
+        "api/team.js:onRequestDelete"
+      ]
+    },
+    {
+      "routePath": "/api/team",
+      "mountPath": "/api",
+      "method": "GET",
+      "module": [
+        "api/team.js:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/team",
+      "mountPath": "/api",
+      "method": "POST",
+      "module": [
+        "api/team.js:onRequestPost"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}

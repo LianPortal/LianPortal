@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lian Portal — discover job opportunities and connect employers with talent in Tanzania and beyond." />
+  <title>Lian Portal | Find Your Next Opportunity</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepblue: '#0B1F3A',
+            accentblue: '#1D4ED8',
+            surface: '#F4F6F9',
+            inkblack: '#0A0A0A'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden antialiased">
+  <!-- Sticky navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-[72px]">
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Lian Portal home">
+          <div class="w-9 h-9 rounded-xl bg-[#0B1F3A] text-white flex items-center justify-center shadow-sm group-hover:bg-[#1D4ED8] transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+          </div>
+          <span class="font-display font-extrabold text-xl tracking-tight text-[#0A0A0A]">Lian<span class="text-[#1D4ED8]">Portal</span></span>
+        </button>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Main navigation">
+          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link text-[#0B1F3A] font-semibold transition-colors hover:text-[#1D4ED8]">Home</button>
+          <button type="button" data-nav="jobs" onclick="navigateTo('jobs')" class="nav-link text-gray-600 transition-colors hover:text-[#1D4ED8]">Jobs</button>
+          <button type="button" data-nav="employers" onclick="navigateTo('employers')" class="nav-link text-gray-600 transition-colors hover:text-[#1D4ED8]">Employers</button>
+          <button type="button" data-nav="pricing" onclick="navigateTo('pricing')" class="nav-link text-gray-600 transition-colors hover:text-[#1D4ED8]">Pricing</button>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <span id="signedInLabel" class="hidden text-xs font-medium text-gray-600"></span>
+          <button id="adminTeamButton" type="button" onclick="openModal('teamModal')" class="hidden px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:text-[#1D4ED8] transition-colors">Manage Team</button>
+          <button id="signInButton" type="button" onclick="openModal('signInModal')" class="px-4 py-2 text-sm font-semibold text-[#0B1F3A] hover:text-[#1D4ED8] transition-colors">Sign In</button>
+          <button type="button" onclick="openModal('postJobModal')" class="px-5 py-2.5 rounded-lg bg-[#0B1F3A] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors shadow-sm">Post a Job</button>
+          <button id="signOutButton" type="button" onclick="signOut()" class="hidden px-4 py-2 text-sm font-semibold text-gray-600 hover:text-red-600 transition-colors">Sign Out</button>
+        </div>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 rounded-lg text-[#0A0A0A] hover:bg-[#F4F6F9]">
+          <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200 px-4 py-4 space-y-2 shadow-lg">
+      <button type="button" onclick="navigateTo('home'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-[#0B1F3A] hover:bg-[#F4F6F9]">Home</button>
+      <button type="button" onclick="navigateTo('jobs'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-[#F4F6F9]">Jobs</button>
+      <button type="button" onclick="navigateTo('employers'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-[#F4F6F9]">Employers</button>
+      <button type="button" onclick="navigateTo('pricing'); toggleMobileMenu(false)" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-gray-700 hover:bg-[#F4F6F9]">Pricing</button>
+      <div class="pt-3 border-t border-gray-100 flex flex-col gap-2">
+        <button id="mobileSignInButton" type="button" onclick="openModal('signInModal'); toggleMobileMenu(false)" class="w-full py-2.5 rounded-lg border border-gray-300 text-sm font-semibold text-[#0B1F3A]">Sign In</button>
+        <button type="button" onclick="openModal('postJobModal'); toggleMobileMenu(false)" class="w-full py-2.5 rounded-lg bg-[#0B1F3A] text-white text-sm font-semibold">Post a Job</button>
+        <button id="mobileAdminTeamButton" type="button" onclick="openModal('teamModal'); toggleMobileMenu(false)" class="hidden w-full py-2.5 rounded-lg border border-gray-300 text-sm font-semibold text-[#0B1F3A]">Manage Team</button>
+        <button id="mobileSignOutButton" type="button" onclick="signOut(); toggleMobileMenu(false)" class="hidden w-full py-2.5 rounded-lg border border-gray-300 text-sm font-semibold text-gray-700">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Home -->
+    <section id="view-home" class="view-section">
+      <div class="hero-pattern text-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-28 md:pt-16 md:pb-32">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-blue-200"><span class="w-2 h-2 rounded-full bg-[#1D4ED8]"></span>Tanzania &amp; Global Opportunities</span>
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight">Find the Job that Fits Your Life</h1>
+              <p class="text-slate-300 text-base sm:text-lg max-w-lg leading-relaxed">Explore the latest job vacancies, internship programs, scholarships, and career development opportunities. Connect with employers, develop your skills, and take confident steps toward achieving your professional goals.</p>
+              <div class="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-300">
+                <span class="flex items-center gap-1.5"><strong class="text-white text-sm">Fresh</strong> Job Listings</span><span class="w-1 h-1 rounded-full bg-slate-500"></span>
+                <span class="flex items-center gap-1.5"><strong class="text-white text-sm">Global and Local</strong> Employers</span><span class="w-1 h-1 rounded-full bg-slate-500"></span>
+                <span class="flex items-center gap-1.5"><strong class="text-white text-sm">Career</strong> Resources</span>
+              </div>
+            </div>
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+              <div class="relative w-full max-w-md rounded-2xl overflow-hidden border border-white/15 shadow-2xl bg-[#111827]">
+                <img src="assets/2bda18486225114c6d86240848e62740.jpg" alt="A magnifying glass highlighting job opportunities" class="w-full h-[300px] sm:h-[340px] object-cover" />
+                <div class="absolute bottom-4 left-4 bg-white text-[#0A0A0A] px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-[#0B1F3A] text-white flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg></div>
+                  <div><p class="text-xs font-bold leading-tight">Verified Opportunities</p><p class="text-[11px] text-gray-500"></p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-20 relative z-10">
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-200 p-4 sm:p-6">
+          <div class="flex items-center gap-6 border-b border-gray-200 mb-4">
+            <button type="button" id="heroTabJobs" onclick="setHeroSearchTab('jobs')" class="pb-3 text-xs font-bold tracking-wider uppercase border-b-2 border-[#0B1F3A] text-[#0B1F3A] transition-colors">Jobs</button>
+            <button type="button" id="heroTabEmployers" onclick="setHeroSearchTab('employers')" class="pb-3 text-xs font-bold tracking-wider uppercase border-b-2 border-transparent text-gray-400 hover:text-[#0A0A0A] transition-colors">Employers</button>
+          </div>
+          <form id="heroSearchForm" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5 relative"><svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" /></svg><input id="heroKeyword" type="text" placeholder="Job title or keyword" class="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F4F6F9] border border-gray-200 text-sm text-[#0A0A0A] focus:outline-none focus:bg-white focus:border-[#1D4ED8]" /></div>
+            <div class="md:col-span-4 relative"><svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg><input id="heroLocation" type="text" placeholder="City or remote" class="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F4F6F9] border border-gray-200 text-sm text-[#0A0A0A] focus:outline-none focus:bg-white focus:border-[#1D4ED8]" /></div>
+            <div class="md:col-span-3"><button type="submit" id="heroSearchBtn" class="w-full py-3 px-6 rounded-xl bg-[#0B1F3A] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors shadow-sm">Find Job</button></div>
+          </form>
+          <div class="flex flex-wrap items-center gap-2 mt-4 text-xs text-gray-500"><span class="font-medium text-gray-400">Trending:</span>
+            <button type="button" onclick="quickSearch('Engineer')" class="px-2.5 py-1 rounded-full bg-[#F4F6F9] hover:bg-blue-50 hover:text-[#1D4ED8] transition-colors">Engineer</button>
+            <button type="button" onclick="quickSearch('Designer')" class="px-2.5 py-1 rounded-full bg-[#F4F6F9] hover:bg-blue-50 hover:text-[#1D4ED8] transition-colors">Designer</button>
+            <button type="button" onclick="quickSearch('Finance')" class="px-2.5 py-1 rounded-full bg-[#F4F6F9] hover:bg-blue-50 hover:text-[#1D4ED8] transition-colors">Finance</button>
+            <button type="button" onclick="quickSearch('Remote')" class="px-2.5 py-1 rounded-full bg-[#F4F6F9] hover:bg-blue-50 hover:text-[#1D4ED8] transition-colors">Remote</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <p class="text-center text-xs font-semibold uppercase tracking-widest text-gray-400 mb-6">Explore opportunities across different industries</p>
+        <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-5 text-gray-400 font-display font-bold text-lg tracking-wide"><span>FINANCE</span><span>TECHNOLOGY</span><span>HEALTHCARE</span><span>ENERGY</span><span>MARKETING</span></div>
+      </div>
+
+      <div class="bg-[#F4F6F9] border-y border-gray-200 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div><h2 class="font-display font-bold text-2xl text-[#0A0A0A]">How Lian Portal Works</h2><p class="text-sm text-gray-600 mt-1">Three simple steps to move your career forward.</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 flex-1 max-w-3xl">
+              <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200"><span class="w-8 h-8 rounded-lg bg-[#0B1F3A] text-white font-display font-bold text-sm flex items-center justify-center shrink-0">1</span><div><h3 class="font-semibold text-sm text-[#0A0A0A]">Explore opportunities</h3><p class="text-xs text-gray-500 mt-0.5">Browse vacancies and employers.</p></div></div>
+              <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200"><span class="w-8 h-8 rounded-lg bg-[#0B1F3A] text-white font-display font-bold text-sm flex items-center justify-center shrink-0">2</span><div><h3 class="font-semibold text-sm text-[#0A0A0A]">Review job details</h3><p class="text-xs text-gray-500 mt-0.5">Check requirements and role details.</p></div></div>
+              <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200"><span class="w-8 h-8 rounded-lg bg-[#1D4ED8] text-white font-display font-bold text-sm flex items-center justify-center shrink-0">3</span><div><h3 class="font-semibold text-sm text-[#0A0A0A]">Apply with confidence</h3><p class="text-xs text-gray-500 mt-0.5">Follow the employer's application process.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8"><div><h2 class="font-display font-bold text-3xl text-[#0A0A0A] tracking-tight">Latest opportunities</h2><p class="text-sm text-gray-600 mt-1">Browse listings and explore the job board.</p></div><button type="button" onclick="navigateTo('jobs')" class="self-start sm:self-auto px-5 py-2.5 rounded-lg border border-[#0B1F3A] text-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-white text-sm font-semibold transition-colors">View All Jobs &rarr;</button></div>
+        <div id="homeFeaturedJobs" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Jobs listing -->
+    <section id="view-jobs" class="view-section hidden bg-[#F4F6F9] min-h-[75vh] pb-16">
+      <div class="bg-[#0B1F3A] py-8"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="bg-white rounded-2xl p-4 sm:p-5 shadow-lg">
+        <div class="flex items-center gap-6 border-b border-gray-200 mb-4"><button type="button" class="pb-2.5 text-xs font-bold tracking-wider uppercase border-b-2 border-[#0B1F3A] text-[#0B1F3A]">Jobs</button><button type="button" onclick="navigateTo('employers')" class="pb-2.5 text-xs font-bold tracking-wider uppercase border-b-2 border-transparent text-gray-400 hover:text-[#0A0A0A]">Employers</button></div>
+        <form id="jobsSearchForm" class="grid grid-cols-1 md:grid-cols-12 gap-3"><input id="jobsKeywordInput" type="text" placeholder="Job title, skill, or company" class="md:col-span-5 px-4 py-2.5 rounded-xl bg-[#F4F6F9] border border-gray-200 text-sm focus:outline-none focus:bg-white focus:border-[#1D4ED8]" /><input id="jobsLocationInput" type="text" placeholder="City or remote" class="md:col-span-4 px-4 py-2.5 rounded-xl bg-[#F4F6F9] border border-gray-200 text-sm focus:outline-none focus:bg-white focus:border-[#1D4ED8]" /><button type="submit" class="md:col-span-3 py-2.5 px-5 rounded-xl bg-[#0B1F3A] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors">Find Job</button></form>
+      </div></div></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8"><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside class="lg:col-span-3 bg-white rounded-2xl border border-gray-200 p-5 space-y-6 lg:sticky lg:top-24">
+          <div class="flex items-center justify-between"><h3 class="font-display font-bold text-sm uppercase tracking-wider text-[#0A0A0A]">Filter Jobs</h3><button type="button" onclick="clearJobFilters()" class="text-xs font-semibold text-[#1D4ED8] hover:underline">Clear Filters</button></div>
+          <div><h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Job Types</h4><div class="space-y-2.5 text-sm text-gray-700"><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Full-Time" class="job-type-filter rounded accent-[#0B1F3A]" checked /> Full-Time</label><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Part-Time" class="job-type-filter rounded accent-[#0B1F3A]" checked /> Part-Time</label><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Temporary" class="job-type-filter rounded accent-[#0B1F3A]" checked /> Temporary</label><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Remote" class="job-type-filter rounded accent-[#0B1F3A]" checked /> Remote</label></div></div>
+          <div class="pt-4 border-t border-gray-100"><label for="locationFilter" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Location</label><select id="locationFilter" class="w-full px-3 py-2 rounded-lg bg-[#F4F6F9] border border-gray-200 text-sm focus:outline-none focus:border-[#1D4ED8]"><option value="">All Locations</option><option value="Arusha">Arusha</option><option value="Dar es Salaam">Dar es Salaam</option><option value="Dodoma">Dodoma</option><option value="Geita">Geita</option><option value="Iringa">Iringa</option><option value="Kagera">Kagera</option><option value="Katavi">Katavi</option><option value="Kigoma">Kigoma</option><option value="Kilimanjaro">Kilimanjaro</option><option value="Lindi">Lindi</option><option value="Manyara">Manyara</option><option value="Mara">Mara</option><option value="Mbeya">Mbeya</option><option value="Morogoro">Morogoro</option><option value="Mtwara">Mtwara</option><option value="Mwanza">Mwanza</option><option value="Njombe">Njombe</option><option value="Pwani">Pwani</option><option value="Rukwa">Rukwa</option><option value="Ruvuma">Ruvuma</option><option value="Shinyanga">Shinyanga</option><option value="Simiyu">Simiyu</option><option value="Singida">Singida</option><option value="Songwe">Songwe</option><option value="Tabora">Tabora</option><option value="Tanga">Tanga</option><option value="Kaskazini Unguja">Kaskazini Unguja</option><option value="Kusini Unguja">Kusini Unguja</option><option value="Mjini Magharibi">Mjini Magharibi</option><option value="Kaskazini Pemba">Kaskazini Pemba</option><option value="Kusini Pemba">Kusini Pemba</option><option value="Remote">Remote / Global</option></select></div>
+          <div class="pt-4 border-t border-gray-100"><label for="jobCategoryFilter" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Job Category</label><select id="jobCategoryFilter" class="w-full px-3 py-2 rounded-lg bg-[#F4F6F9] border border-gray-200 text-sm focus:outline-none focus:border-[#1D4ED8]"><option value="">All Categories</option></select></div>
+        </aside>
+        <div class="lg:col-span-9 space-y-4"><div class="bg-white rounded-xl border border-gray-200 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"><p id="jobsCountLabel" class="text-sm font-medium text-gray-700">Showing jobs</p><div class="flex items-center gap-2"><label for="jobsSortSelect" class="text-xs text-gray-500 font-medium">Sort by:</label><select id="jobsSortSelect" class="px-3 py-1.5 rounded-lg bg-[#F4F6F9] border border-gray-200 text-xs font-semibold text-[#0A0A0A] focus:outline-none"><option value="relevance">Relevance</option><option value="newest">Newest</option><option value="salary">Highest Salary</option></select></div></div><div id="jobsListingResults" class="space-y-4"></div></div>
+      </div></div>
+    </section>
+
+    <!-- Employers directory -->
+    <section id="view-employers" class="view-section hidden bg-[#F4F6F9] min-h-[75vh] pb-16">
+      <div class="bg-[#0B1F3A] py-8"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="bg-white rounded-2xl p-4 sm:p-5 shadow-lg"><div class="flex items-center gap-6 border-b border-gray-200 mb-4"><button type="button" onclick="navigateTo('jobs')" class="pb-2.5 text-xs font-bold tracking-wider uppercase border-b-2 border-transparent text-gray-400 hover:text-[#0A0A0A]">Jobs</button><button type="button" class="pb-2.5 text-xs font-bold tracking-wider uppercase border-b-2 border-[#0B1F3A] text-[#0B1F3A]">Employers</button></div><form id="employersSearchForm" class="grid grid-cols-1 md:grid-cols-12 gap-3"><input id="employersKeywordInput" type="text" placeholder="Company name or sector" class="md:col-span-5 px-4 py-2.5 rounded-xl bg-[#F4F6F9] border border-gray-200 text-sm focus:outline-none focus:bg-white focus:border-[#1D4ED8]" /><input id="employersLocationInput" type="text" placeholder="Headquarters or city" class="md:col-span-4 px-4 py-2.5 rounded-xl bg-[#F4F6F9] border border-gray-200 text-sm focus:outline-none focus:bg-white focus:border-[#1D4ED8]" /><button type="submit" class="md:col-span-3 py-2.5 px-5 rounded-xl bg-[#0B1F3A] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors">Search Employers</button></form></div></div></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8"><div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside class="lg:col-span-3 bg-white rounded-2xl border border-gray-200 p-5 space-y-6 lg:sticky lg:top-24"><div class="flex items-center justify-between"><h3 class="font-display font-bold text-sm uppercase tracking-wider text-[#0A0A0A]">Filter Employers</h3><button type="button" onclick="clearEmployerFilters()" class="text-xs font-semibold text-[#1D4ED8] hover:underline">Clear</button></div>
+          <div><h4 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Company Sectors</h4><div class="space-y-2.5 text-sm text-gray-700"><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Technology" class="sector-filter rounded accent-[#0B1F3A]" checked /> Technology</label><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Finance" class="sector-filter rounded accent-[#0B1F3A]" checked /> Finance</label><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Design" class="sector-filter rounded accent-[#0B1F3A]" checked /> Design</label><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Healthcare" class="sector-filter rounded accent-[#0B1F3A]" checked /> Healthcare</label><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Marketing" class="sector-filter rounded accent-[#0B1F3A]" checked /> Marketing</label><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Energy" class="sector-filter rounded accent-[#0B1F3A]" checked /> Energy</label><label class="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" value="Others" class="sector-filter rounded accent-[#0B1F3A]" checked /> Others</label></div></div>
+          <div class="pt-4 border-t border-gray-100"><label for="employerLocationFilter" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Location</label><select id="employerLocationFilter" class="w-full px-3 py-2 rounded-lg bg-[#F4F6F9] border border-gray-200 text-sm focus:outline-none focus:border-[#1D4ED8]"></select></div>
+          <div class="pt-4 border-t border-gray-100"><label for="employerJobCategoryFilter" class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Job Category</label><select id="employerJobCategoryFilter" class="w-full px-3 py-2 rounded-lg bg-[#F4F6F9] border border-gray-200 text-sm focus:outline-none focus:border-[#1D4ED8]"><option value="">All Categories</option></select></div>
+        </aside>
+        <div class="lg:col-span-9 space-y-4"><div class="bg-white rounded-xl border border-gray-200 px-5 py-3.5"><p id="employersCountLabel" class="text-sm font-medium text-gray-700">Showing employers</p></div><div id="employersListingResults" class="space-y-4"></div></div>
+      </div></div>
+    </section>
+
+    <!-- Job detail -->
+    <section id="view-job-detail" class="view-section hidden bg-[#F4F6F9] min-h-[75vh] py-8 pb-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><button type="button" onclick="navigateTo('jobs')" class="inline-flex items-center gap-2 text-sm font-semibold text-[#0B1F3A] hover:text-[#1D4ED8] mb-5">&larr; Back to Jobs</button><div id="jobDetailContainer"></div><div class="mt-12"><h2 class="font-display font-bold text-2xl text-[#0A0A0A] mb-5">Similar jobs</h2><div id="similarJobsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div></div></div></section>
+
+    <!-- Company profile -->
+    <section id="view-company" class="view-section hidden bg-[#F4F6F9] min-h-[75vh] pb-16"><div id="companyProfileContainer"></div></section>
+
+    <!-- Employer pricing -->
+    <section id="view-pricing" class="view-section hidden bg-white pb-20">
+      <div class="bg-[#F4F6F9] border-b border-gray-200 py-14 md:py-18"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center"><div class="lg:col-span-6 space-y-4"><span class="inline-block px-3 py-1 rounded-full bg-[#0B1F3A] text-white text-xs font-semibold">For Employers</span><h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0A0A0A] leading-tight">Reach candidates with Lian Portal</h1><p class="text-gray-600 text-base leading-relaxed">Share opportunities with job seekers in Tanzania and beyond. Employer plans shown below are demonstration pricing and can be customised before launch.</p><div class="pt-2"><button type="button" onclick="openModal('postJobModal')" class="px-6 py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors shadow-sm">Post a Job Now</button></div></div><div class="lg:col-span-6"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Team collaborating in an office" class="w-full h-[280px] sm:h-[320px] object-cover rounded-2xl shadow-lg border border-gray-200" onerror="this.src='https://placehold.co/900x500/0B1F3A/FFFFFF?text=Lian+Portal+Teams'" /></div></div></div></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16"><div class="text-center max-w-2xl mx-auto mb-10"><h2 class="font-display font-bold text-3xl sm:text-4xl text-[#0A0A0A]">Choose an employer plan</h2><p class="text-gray-600 text-sm mt-2">Demonstration plans — connect payment and employer accounts before accepting real orders.</p><div class="inline-flex items-center bg-[#F4F6F9] p-1.5 rounded-xl border border-gray-200 mt-6"><button type="button" id="billQuarterlyBtn" onclick="setBillingCycle('quarterly')" class="px-5 py-2 rounded-lg text-xs font-bold bg-[#0B1F3A] text-white transition-colors">Quarterly Plans <span class="ml-1 text-blue-200">(Save 15%)</span></button><button type="button" id="billMonthlyBtn" onclick="setBillingCycle('monthly')" class="px-5 py-2 rounded-lg text-xs font-bold text-gray-600 hover:text-[#0A0A0A] transition-colors">Monthly Plans</button></div></div><div id="pricingCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#0A0A0A] text-slate-300 pt-14 pb-8 mt-auto"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+    <div class="lg:col-span-4 space-y-3"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-lg bg-[#1D4ED8] text-white flex items-center justify-center font-bold">L</div><span class="font-display font-extrabold text-xl text-white">Lian<span class="text-blue-400">Portal</span></span></div><p class="text-sm text-slate-400 max-w-xs leading-relaxed">Connecting job seekers and employers across Tanzania and beyond.</p></div>
+    <div class="lg:col-span-2"><h4 class="text-white font-semibold text-sm mb-3">Platform</h4><ul class="space-y-2 text-sm text-slate-400"><li><button type="button" onclick="navigateTo('home')" class="hover:text-white transition-colors">Home</button></li><li><button type="button" onclick="navigateTo('jobs')" class="hover:text-white transition-colors">Browse Jobs</button></li><li><button type="button" onclick="navigateTo('employers')" class="hover:text-white transition-colors">Employers</button></li><li><button type="button" onclick="navigateTo('pricing')" class="hover:text-white transition-colors">Pricing</button></li></ul></div>
+    <div class="lg:col-span-2"><h4 class="text-white font-semibold text-sm mb-3">Support</h4><ul class="space-y-2 text-sm text-slate-400"><li><button type="button" onclick="showToast('Help Center coming soon.')" class="hover:text-white transition-colors">Help Center</button></li><li><button type="button" onclick="showToast('Privacy Policy page is not connected yet.')" class="hover:text-white transition-colors">Privacy Policy</button></li><li><button type="button" onclick="showToast('Terms of Service page is not connected yet.')" class="hover:text-white transition-colors">Terms of Service</button></li></ul></div>
+    <div class="lg:col-span-4"><h4 class="text-white font-semibold text-sm mb-2">Newsletter</h4><p class="text-xs text-slate-400 mb-3">Subscribe to receive job and career updates.</p><form id="newsletterForm" class="flex gap-2"><input id="newsletterEmail" type="email" required placeholder="Enter your email" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-lg bg-white text-[#0A0A0A] text-sm focus:outline-none" /><button type="submit" class="px-4 py-2.5 rounded-lg bg-[#1D4ED8] hover:bg-blue-700 text-white text-sm font-semibold transition-colors shrink-0">Subscribe</button></form></div>
+  </div><div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500"><p>&copy; <span id="currentYear">2026</span> Lian Portal. All rights reserved.</p><p>Dar es Salaam, Tanzania &bull; Global Talent Network</p></div></div></footer>
+
+  <!-- User registration and staff sign in -->
+  <div id="signInModal" class="hidden fixed inset-0 z-50 bg-[#0A0A0A]/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="signInTitle"><div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"><div class="bg-[#0B1F3A] text-white px-6 py-4 flex items-center justify-between"><h3 id="signInTitle" class="font-display font-bold text-lg">Sign In to Lian Portal</h3><button type="button" onclick="closeModal('signInModal')" class="text-slate-300 hover:text-white" aria-label="Close">&times;</button></div>
+    <form id="signInForm" class="p-6 space-y-4"><div><label for="signInEmail" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Email Address</label><input id="signInEmail" type="email" required autocomplete="username" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div><div><label for="signInPassword" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Password</label><input id="signInPassword" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div><button type="submit" class="w-full py-2.5 rounded-xl bg-[#0B1F3A] hover:bg-[#1D4ED8] text-white font-semibold text-sm transition-colors">Sign In</button><p id="signInError" class="hidden text-sm text-red-600" role="alert"></p><p class="text-xs text-gray-500">Users can create an account. Administrator and co-host accounts are managed separately.</p><p class="text-sm text-center text-gray-600">New here? <button type="button" data-auth-view="register" class="font-semibold text-[#1D4ED8] hover:underline">Create an account</button></p></form>
+    <form id="registerForm" class="hidden p-6 space-y-4"><div><label for="registerName" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Full Name</label><input id="registerName" type="text" required maxlength="120" autocomplete="name" placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div><div><label for="registerEmail" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Email Address</label><input id="registerEmail" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div><div><label for="registerPassword" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Password</label><input id="registerPassword" type="password" required minlength="12" maxlength="200" autocomplete="new-password" placeholder="At least 12 characters" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /><p class="mt-1 text-xs text-gray-500">Use at least 12 characters.</p></div><button type="submit" class="w-full py-2.5 rounded-xl bg-[#0B1F3A] hover:bg-[#1D4ED8] text-white font-semibold text-sm transition-colors">Create Account</button><p id="registerError" class="hidden text-sm text-red-600" role="alert"></p><p class="text-xs text-gray-500">New accounts are regular users. Admin access is never self-assigned.</p><p class="text-sm text-center text-gray-600">Already have an account? <button type="button" data-auth-view="signin" class="font-semibold text-[#1D4ED8] hover:underline">Sign in</button></p></form>
+  </div></div>
+
+  <!-- Persistent job creation and editing -->
+  <div id="postJobModal" class="hidden fixed inset-0 z-50 bg-[#0A0A0A]/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="postJobTitleModal"><div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"><div class="bg-[#0B1F3A] text-white px-6 py-4 flex items-center justify-between"><div><h3 id="postJobTitleModal" class="font-display font-bold text-lg">Post a New Job</h3><p class="text-xs text-blue-200">Publish a job listing</p></div><button type="button" onclick="closeModal('postJobModal')" class="text-slate-300 hover:text-white text-xl leading-none" aria-label="Close">&times;</button></div><form id="postJobForm" class="p-6">
+    <input id="editJobId" type="hidden" />
+    <div class="grid grid-cols-2 gap-2 mb-5" role="tablist" aria-label="Job entry method"><button type="button" id="postManualTab" data-post-tab="manual" role="tab" aria-selected="true" class="px-4 py-2.5 rounded-lg bg-[#0B1F3A] text-white text-sm font-semibold">Manual Entry</button><button type="button" id="postAiTab" data-post-tab="ai" role="tab" aria-selected="false" class="px-4 py-2.5 rounded-lg bg-[#F4F6F9] text-gray-600 text-sm font-semibold">AI Autofill</button></div>
+    <section id="postAiPanel" class="hidden space-y-4" role="tabpanel" aria-labelledby="postAiTab"><div><label for="jobAdvertisementInput" class="block text-sm font-semibold text-[#0A0A0A] mb-2">Paste your complete job advertisement here.</label><textarea id="jobAdvertisementInput" rows="9" maxlength="30000" placeholder="Paste the full job advertisement from Word, PDF, WhatsApp, email, or another website..." class="w-full px-3.5 py-3 rounded-xl border border-gray-300 text-sm leading-relaxed focus:outline-none focus:border-[#1D4ED8] resize-y"></textarea></div><button type="button" id="analyzeJobButton" class="w-full py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#0B1F3A] text-white font-semibold text-sm transition-colors">Analyze with Gemini AI</button><p class="text-xs text-gray-500">When you click Analyze, the pasted advertisement is sent to Google Gemini to extract job details.</p><p id="aiAnalysisStatus" class="text-sm text-gray-600" role="status" aria-live="polite"></p></section>
+    <div id="postManualPanel" class="space-y-4" role="tabpanel" aria-labelledby="postManualTab">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="postTitle" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Job Title</label><input id="postTitle" type="text" required placeholder="e.g. Data Analyst" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div><div><label for="postCompany" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Company</label><input id="postCompany" type="text" required placeholder="e.g. Example Company" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="postLocation" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Location</label><input id="postLocation" type="text" required placeholder="Dar es Salaam / Remote" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div><div><label for="postType" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Job Type</label><select id="postType" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#1D4ED8]"><option value="Full-Time">Full-Time</option><option value="Part-Time">Part-Time</option><option value="Temporary">Temporary</option><option value="Remote">Remote</option></select></div></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="postSalary" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Monthly Salary (TSH)</label><input id="postSalary" type="number" min="0" placeholder="e.g. 800" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div><div><label for="postDegree" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Education Required</label><select id="postDegree" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#1D4ED8]"><option value="Bachelor's">Bachelor's</option><option value="Master's">Master's</option><option value="Diploma">Diploma</option></select></div></div>
+    <div><label for="postCategory" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Job Category</label><select id="postCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm bg-white focus:outline-none focus:border-[#1D4ED8]"></select></div>
+    <div><label for="postDeadline" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Application Deadline</label><input id="postDeadline" type="date" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div>
+    <div><label for="postImage" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Employer / Job Image</label><input id="postImage" type="file" accept="image/jpeg,image/png,image/webp" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" /><p class="mt-1 text-xs text-gray-500">JPEG, PNG, or WebP; maximum 5 MB.</p><img id="postImagePreview" class="hidden mt-3 max-h-40 rounded-lg object-cover" alt="Selected job image preview" /><button id="removePostImageButton" type="button" class="hidden mt-2 text-xs font-semibold text-red-600">Remove current image</button></div>
+    <div><label for="postResponsibilities" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Key Responsibilities</label><textarea id="postResponsibilities" rows="3" required placeholder="Enter one responsibility per line" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8] resize-none"></textarea></div>
+    <div><label for="postQualifications" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Qualification &amp; Experience</label><textarea id="postQualifications" rows="3" required placeholder="Enter qualifications and experience, one per line" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8] resize-none"></textarea></div>
+    <div class="space-y-3"><h4 class="text-xs font-semibold text-[#0A0A0A]">How to Apply</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="postApplicationEmail" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Application Email</label><input id="postApplicationEmail" type="email" autocomplete="email" placeholder="careers@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div><div><label for="postApplicationUrl" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Online Application Link</label><input id="postApplicationUrl" type="url" placeholder="https://example.com/careers/apply" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8]" /></div></div><div><label for="postApplicationInstructions" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Application Instructions</label><textarea id="postApplicationInstructions" rows="2" placeholder="e.g. Email your CV and cover letter with the job title in the subject line" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8] resize-y"></textarea></div><p class="text-xs text-gray-500">Provide an application email, an online link, or both.</p></div>
+    <div><label for="postOverview" class="block text-xs font-semibold text-[#0A0A0A] mb-1">Overview</label><textarea id="postOverview" rows="3" required placeholder="Summarise the role and its responsibilities..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-[#1D4ED8] resize-none"></textarea></div><button type="submit" class="w-full py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#1D4ED8] text-white font-semibold text-sm transition-colors">Publish Job</button>    </div></form></div></div>
+
+    <!-- Admin-only team management -->
+    <div id="teamModal" class="hidden fixed inset-0 z-50 bg-[#0A0A0A]/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="teamTitle"><div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto"><div class="bg-[#0B1F3A] text-white px-6 py-4 flex items-center justify-between"><div><h3 id="teamTitle" class="font-display font-bold text-lg">Manage Co-hosts</h3><p class="text-xs text-blue-200">Only administrators can invite or remove co-hosts.</p></div><button type="button" onclick="closeModal('teamModal')" class="text-slate-300 hover:text-white text-xl leading-none" aria-label="Close">&times;</button></div><div class="p-6"><form id="teamForm" class="space-y-3"><div><label for="teamName" class="block text-xs font-semibold mb-1">Name</label><input id="teamName" required maxlength="120" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" /></div><div><label for="teamEmail" class="block text-xs font-semibold mb-1">Email</label><input id="teamEmail" type="email" required autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" /></div><div><label for="teamPassword" class="block text-xs font-semibold mb-1">Temporary password</label><input id="teamPassword" type="password" required minlength="12" autocomplete="new-password" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm" /><p class="mt-1 text-xs text-gray-500">At least 12 characters; share it securely with the co-host.</p></div><button type="submit" class="w-full py-2.5 rounded-xl bg-[#0B1F3A] text-white text-sm font-semibold">Add Co-host</button><p id="teamError" class="hidden text-sm text-red-600" role="alert"></p></form><div class="mt-6 border-t border-gray-100 pt-5"><h4 class="font-semibold text-sm mb-3">Active Co-hosts</h4><div id="teamAccountsList" class="space-y-2"><p class="text-sm text-gray-500">Loading team…</p></div></div></div></div></div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden transition-all duration-300 translate-y-3 opacity-0" role="status" aria-live="polite"><div class="bg-[#0A0A0A] text-white px-5 py-3.5 rounded-xl shadow-2xl border border-white/10 flex items-center gap-3 max-w-sm"><span class="w-6 h-6 rounded-full bg-[#1D4ED8] flex items-center justify-center shrink-0 text-xs font-bold">&#10003;</span><p id="toastText" class="text-sm font-medium"></p></div></div>
+</body>
+</html> 

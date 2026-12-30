@@ -1,0 +1,13 @@
+name = "lian-portal"
+compatibility_date = "2026-12-17"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lian-portal"
+database_id = "83e2013d-14de-49c7-a4b0-23d11518a5de"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "JOB_IMAGES"
+bucket_name = "lian-portal-job-images"
